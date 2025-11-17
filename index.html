@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAN.WESLEY GYM | Estilo de Vida & Treino Pesado</title>
+    <!-- Carrega Tailwind CSS para Estilização Rápida e Responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos Personalizados para o visual Dark/Rocker */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d; /* Fundo muito escuro */
+            color: #f3f4f6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alinha o conteúdo no topo em telas grandes */
+            padding-top: 2rem;
+        }
+        .container-card {
+            background-color: #1a1a1a; /* Card mais escuro que o fundo */
+            box-shadow: 0 10px 25px rgba(255, 69, 0, 0.2); /* Sombra sutil em tom forte */
+            border: 2px solid #ff4500; /* Borda em tom "Rock/Fogo" */
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 69, 0, 0.4);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 69, 0, 0.6);
+        }
+        /* Estilos para os logos dos patrocinadores */
+        .sponsor-logo {
+            filter: grayscale(100%) brightness(150%); /* Deixa os logos mais discretos e homogêneos no tema dark */
+            transition: filter 0.3s ease;
+            height: 40px; /* Altura fixa para todos os logos */
+            object-fit: contain; /* Garante que a imagem se ajuste sem cortar */
+        }
+        .sponsor-logo:hover {
+            filter: none; /* Remove o filtro ao passar o mouse, revelando as cores originais */
+        }
+    </style>
+</head>
+<body>
+    <div class="container-card w-full max-w-md mx-4 p-6 sm:p-8 rounded-xl">
+        
+        <!-- SEÇÃO 1: FOTO E INTRODUÇÃO (Aparência Profissional e Autêntica) -->
+        <div class="text-center mb-8">
+            <!-- Sua Imagem de Perfil com Patrocinadores -->
+            <img src="https://g.co/gemini/share/882c9430c455"
+                 class="w-full h-auto mx-auto mb-4 rounded-lg border-2 border-indigo-500 shadow-xl"
+                 alt="Foto de perfil de Dan Wesley com patrocinadores">
+            
+            <h1 class="text-3xl font-extrabold text-white mt-4">DAN.WESLEY GYM</h1>
+            <p class="text-sm text-gray-400 mt-1">
+                Treino Pesado, Rotina Autêntica e o Lifestyle Maromba.
+            </p>
+        </div>
+
+        <!-- NOVO: MOTIVAÇÃO HARDCORE (TEXTO) -->
+        <div class="mb-6 bg-gray-800 p-5 rounded-xl border border-red-700">
+            <h2 class="text-xl font-bold mb-3 text-red-400">🔥 Citação de Motivação Hardcore</h2>
+            <p class="text-sm text-gray-400 mb-4">
+                Inspiração instantânea no seu estilo autêntico de treino (Rock & Hip-Hop vibes).
+            </p>
+            <button id="motivation-button" onclick="generateTextMotivation()"
+                    class="w-full py-3 bg-red-700 hover:bg-red-800 rounded-lg font-bold text-white transition duration-200 flex items-center justify-center">
+                <span class="text-xl mr-2">💀</span> Gerar Citação
+            </button>
+            <div id="text-motivation-output" class="mt-4 p-3 text-center text-md italic rounded-lg bg-gray-900 border border-gray-700 hidden">
+                <!-- Output da Citação de Texto -->
+            </div>
+        </div>
+
+        <!-- GERADOR DE CONTEÚDO (LLM STRUCTURED JSON) -->
+        <div class="bg-gray-800 p-5 rounded-lg mb-8 border border-gray-700">
+            <h2 class="text-xl font-bold mb-3 text-orange-400">✨ Gerador de Conteúdo Maromba</h2>
+            <p class="text-sm text-gray-400 mb-4">
+                Gere títulos e citações no estilo @dan_wesley_ para os seus Reels e Shorts.
+            </p>
+
+            <label for="content_description" class="block text-sm font-medium text-gray-300 mb-1">O que é o seu Conteúdo? (Ex: Treino de Perna, Receita de Frango, etc.)</label>
+            <input type="text" id="content_description" placeholder="Ex: Meu novo treino de bíceps com superséries"
+                   class="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg text-white mb-4 focus:ring-orange-500 focus:border-orange-500">
+
+            <button id="content-generator-button" onclick="generateContentHooks()"
+                    class="w-full py-3 bg-orange-600 hover:bg-orange-700 rounded-lg font-bold text-white transition duration-200 flex items-center justify-center">
+                Gerar Título e Citação
+            </button>
+
+            <div id="content-output" class="mt-4 p-3 bg-gray-900 rounded-lg hidden">
+                <!-- Output dinâmico será inserido aqui -->
+            </div>
+        </div>
+
+        <!-- SEÇÃO 2: CALCULADORA RÁPIDA & DICA DE TREINO (O "Valor Imediato") -->
+        <div class="bg-gray-800 p-5 rounded-lg mb-8 border border-gray-700">
+            <h2 class="text-xl font-bold mb-3 text-indigo-400">⚡ Calculadora Rápida de Proteína</h2>
+            <p class="text-sm text-gray-400 mb-4">
+                Calcule sua meta diária de proteína e gere uma dica de treino (padrão 1.8g/kg).
+            </p>
+
+            <label for="peso" class="block text-sm font-medium text-gray-300 mb-1">Seu Peso Atual (kg):</label>
+            <input type="number" id="peso" value="80" placeholder="Ex: 80"
+                   class="w-full p-2 bg-gray-700 border border-gray-600 rounded-lg text-white mb-4 focus:ring-indigo-500 focus:border-indigo-500">
+
+            <button onclick="calculateProtein()"
+                    class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 rounded-lg font-bold text-white transition duration-200">
+                Calcular Proteína (g)
+            </button>
+
+            <div id="result" class="mt-4 p-3 bg-gray-900 rounded-lg text-center text-lg font-semibold text-green-400 border border-green-600 hidden">
+                <!-- Resultado da Proteína será inserido aqui -->
+            </div>
+            
+            <!-- FUNCIONALIDADE LLM TEXT (Dica de Treino) -->
+            <button id="tip-button" onclick="generateTrainingTip()"
+                    class="w-full py-2 mt-4 bg-gray-700 hover:bg-gray-600 rounded-lg font-bold text-gray-200 text-sm transition duration-200 flex items-center justify-center">
+                <span class="text-lg mr-1">💪</span> Dica de Treino Personalizada
+            </button>
+            <div id="tip-output" class="mt-2 p-3 text-center text-sm rounded-lg bg-gray-900 border border-gray-700 hidden">
+                <!-- Output da Dica de Treino -->
+            </div>
+        </div>
+
+        <!-- SEÇÃO 3: CALL-TO-ACTIONS PRINCIPAIS (Conversão) -->
+        <div class="space-y-4 mb-8">
+            <!-- CTA Principal - Seu Produto Futuro (Cor de Alta Conversão) -->
+            <a href="LINK_DO_SEU_PRODUTO_OU_CONSULTORIA" target="_blank"
+               class="cta-button flex items-center justify-center w-full py-4 bg-orange-600 hover:bg-orange-700 rounded-xl font-extrabold text-white text-lg uppercase tracking-wider">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-3"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                MEU GUIA MAROMBA DW (MUDE ESTE LINK)
+            </a>
+            
+            <!-- CTA Secundário - Treino e Rotina -->
+            <a href="https://g.co/gemini/share/b75503fb60e8" target="_blank"
+               class="flex items-center justify-center w-full py-3 bg-gray-700 hover:bg-gray-600 rounded-xl font-bold text-gray-200 text-md border border-gray-600 transition duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="M18 10h-1.26a8 8 0 1 0-11.41 0H6"></path><path d="M12 2v4"></path><path d="M18 22V6"></path><path d="M6 22v-6"></path></svg>
+                Meu Treino de Alta Performance (DW GYM)
+            </a>
+        </div>
+
+        <!-- SEÇÃO 4: ÍCONES SOCIAIS (Comunidade) -->
+        <div class="flex justify-center space-x-6 mb-8">
+            <!-- YouTube - MUDAR ESTE LINK -->
+            <a href="https://youtube.com/@dan.wesleyy?si=-PiIccWNr88UU-1r" target="_blank" title="YouTube DAN.WESLEYY">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 hover:scale-110 transition duration-200"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2A39.14 39.14 0 0 0 12 4c-4.47 0-9 0-9 0a2.78 2.78 0 0 0-1.94 2 39.14 39.14 0 0 0 0 11.16 2.78 2.78 0 0 0 1.94 2 39.14 39.14 0 0 0 9 0 39.14 39.14 0 0 0 9-2 2.78 2.78 0 0 0 1.94-2 39.14 39.14 0 0 0 0-11.16z"/><polygon points="9.5 15.2 15.5 12 9.5 8.8 9.5 15.2"></polygon></svg>
+            </a>
+            <!-- Instagram - MUDAR ESTE LINK -->
+            <a href="https://instagram.com/dan.wesleyy" target="_blank" title="Instagram DAN.WESLEYY">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 hover:scale-110 transition duration-200"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <!-- WhatsApp para Consultoria (Exemplo, se você tiver um) - MUDAR ESTE LINK -->
+            <a href="https://wa.me/SEU_NUMERO_WHATSAPP" target="_blank" title="Fale comigo no WhatsApp">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 hover:scale-110 transition duration-200"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </a>
+        </div>
+
+        <!-- SEÇÃO 5: PATROCINADORES (Prova Social e Valor) -->
+        <div class="text-center mt-6 pt-4 border-t border-gray-700">
+            <p class="text-xs text-gray-500 mb-3">Parcerias de Confiança:</p>
+            <div class="flex flex-wrap justify-center items-center gap-4">
+                <!-- Links dos Patrocinadores - Substitua pelos URLs reais e logos se tiver -->
+                <a href="#" target="_blank" title="Estilo VIP">
+                    <!-- Placeholder para o logo Estilo VIP -->
+                    <img src="https://placehold.co/100x40/0d0d0d/ffffff?text=Estilo+VIP" class="sponsor-logo" alt="Logo Estilo VIP">
+                </a>
+                <a href="#" target="_blank" title="Sport Fit">
+                    <!-- Placeholder para o logo Sport Fit -->
+                    <img src="https://placehold.co/100x40/0d0d0d/ffffff?text=Sport+Fit" class="sponsor-logo" alt="Logo Sport Fit">
+                </a>
+                <a href="#" target="_blank" title="B7 Suplementos">
+                    <!-- Placeholder para o logo B7 Suplementos -->
+                    <img src="https://placehold.co/100x40/0d0d0d/ffffff?text=B7+Suplementos" class="sponsor-logo" alt="Logo B7 Suplementos">
+                </a>
+                <a href="#" target="_blank" title="Felipe Pawlak Nutricionista">
+                    <!-- Placeholder para o logo Felipe Pawlak Nutricionista -->
+                    <img src="https://placehold.co/100x40/0d0d0d/ffffff?text=Felipe+Pawlak" class="sponsor-logo" alt="Logo Felipe Pawlak Nutricionista">
+                </a>
+                <a href="#" target="_blank" title="Dona Lena">
+                    <!-- Placeholder para o logo Dona Lena -->
+                    <img src="https://placehold.co/100x40/0d0d0d/ffffff?text=Dona+Lena" class="sponsor-logo" alt="Logo Dona Lena">
+                </a>
+            </div>
+            <p class="text-xs text-gray-600 mt-4">&copy; 2024 DAN.WESLEY GYM. Todos os direitos reservados.</p>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = ""; // API key é fornecida pelo ambiente
+
+        // --- Funções de API Gemini (LLM Text) ---
+
+        // Função Genérica para Geração de Texto Standard
+        async function fetchGeminiStandardText(prompt, systemPrompt, retries = 3) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && i < retries - 1) { // 429: Too Many Requests
+                            await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 1000));
+                            continue;
+                        }
+                        throw new Error(`API retornou status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return text.trim().replace(/"/g, ''); // Remove aspas extras
+                    throw new Error("Falha ao extrair texto da resposta da API.");
+
+                } catch (error) {
+                    console.error("Gemini API Text Error:", error);
+                    if (i === retries - 1) throw new Error("Erro ao gerar o conteúdo. Tente novamente.");
+                }
+            }
+        }
+
+        // 1. Gerador de Motivação Hardcore (Texto)
+        async function generateTextMotivation() {
+            const outputDiv = document.getElementById('text-motivation-output');
+            const button = document.getElementById('motivation-button');
+
+            button.disabled = true;
+            outputDiv.classList.remove('hidden');
+            outputDiv.innerHTML = '<span class="text-red-400">A gerar citação...</span>';
+            
+            const systemPrompt = "Você é um treinador de fitness e lifestyle hardcore e autêntico, com paixão por Rock, Metal e Hip-Hop. Forneça uma citação motivacional curta e de alto impacto (máximo de 2 frases) sobre disciplina, superação ou o sofrimento no ginásio. Responda apenas com a citação, sem introduções. Use um tom direto e intenso.";
+            const prompt = "Gere uma nova citação motivacional maromba.";
+
+            try {
+                const quote = await fetchGeminiStandardText(prompt, systemPrompt);
+                outputDiv.innerHTML = `<span class="text-gray-300">"${quote}"</span>`;
+            } catch (error) {
+                outputDiv.innerHTML = `<span class="text-red-400">${error.message}</span>`;
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        // 2. Geração de Dica de Treino Personalizada (Texto)
+        async function generateTrainingTip() {
+            const weightInput = document.getElementById('peso');
+            const weight = parseFloat(weightInput.value);
+            const tipOutput = document.getElementById('tip-output');
+            const tipButton = document.getElementById('tip-button');
+
+            if (isNaN(weight) || weight <= 0) {
+                tipOutput.innerHTML = '<span class="text-red-400">Insira um peso válido (kg) para a dica.</span>';
+                tipOutput.classList.remove('hidden');
+                return;
+            }
+
+            tipButton.disabled = true;
+            tipOutput.classList.remove('hidden');
+            tipOutput.innerHTML = '<span class="text-indigo-400">A gerar dica...</span>';
+
+            const systemPrompt = "Você é um treinador de fitness e lifestyle hardcore e autêntico. Forneça uma dica de treino concisa e de alta intensidade (máximo de 2 frases) para ganho muscular. Responda apenas com a dica, sem introduções ou saudações. Use um tom direto e motivacional.";
+            const prompt = `Gere uma dica de treino para alguém que pesa ${weight} kg, focando em intensidade, técnica ou progressão.`;
+
+            try {
+                const tip = await fetchGeminiStandardText(prompt, systemPrompt);
+                tipOutput.innerHTML = `<span class="text-gray-300">"${tip}"</span>`;
+            } catch (error) {
+                tipOutput.innerHTML = `<span class="text-red-400">${error.message}</span>`;
+            } finally {
+                tipButton.disabled = false;
+            }
+        }
+
+        // 3. Gerador de Conteúdo Maromba (LLM Structured JSON)
+        async function fetchGeminiStructured(prompt, retries = 3) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            // JSON Schema para garantir um output estruturado (Título e Citação)
+            const responseSchema = {
+                type: "OBJECT",
+                properties: {
+                    "title": { "type": "STRING", "description": "Um título curto, altamente clicável e com impacto para um Reel ou Shorts, em Português." },
+                    "quote": { "type": "STRING", "description": "Uma citação motivacional hardcore curta e autêntica (1 frase) para a legenda, em Português." }
+                },
+                required: ["title", "quote"]
+            };
+
+            const systemPrompt = "Você é um especialista em marketing de fitness e treinador hardcore, seguindo o estilo autêntico do Instagram @dan_wesley_ (mistura de 'maromba' e referências a Rock/Hip-Hop/Lifestyle). Crie um título altamente clicável e uma citação motivacional autêntica para Reels/Shorts, baseada na descrição do conteúdo.";
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: responseSchema
+                }
+            };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        if (response.status === 429 && i < retries - 1) {
+                            await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 1000));
+                            continue;
+                        }
+                        throw new Error(`API retornou status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (jsonText) {
+                        return JSON.parse(jsonText);
+                    }
+                    throw new Error("Falha ao receber JSON estruturado.");
+
+                } catch (error) {
+                    console.error("Gemini API Structured Error:", error);
+                    if (i === retries - 1) throw new Error("Erro ao gerar o conteúdo. Tente novamente.");
+                }
+            }
+        }
+
+        async function generateContentHooks() {
+            const descriptionInput = document.getElementById('content_description');
+            const description = descriptionInput.value.trim();
+            const outputDiv = document.getElementById('content-output');
+            const button = document.getElementById('content-generator-button');
+
+            if (!description) {
+                outputDiv.classList.remove('hidden');
+                outputDiv.innerHTML = '<span class="text-red-400 text-center block">Por favor, descreva o seu conteúdo.</span>';
+                return;
+            }
+
+            button.disabled = true;
+            outputDiv.classList.remove('hidden');
+            outputDiv.innerHTML = '<span class="text-orange-400 text-center block">A gerar título e citação no estilo DW...</span>';
+
+            const prompt = `O conteúdo é sobre: ${description}. Crie um título e uma citação.`;
+
+            try {
+                const generatedContent = await fetchGeminiStructured(prompt);
+                
+                outputDiv.innerHTML = ''; // Limpa a mensagem de "a gerar"
+                outputDiv.appendChild(createOutputElement('Título Sugerido:', generatedContent.title || 'Título não gerado', 'text-lg text-white font-bold border-b border-gray-700 pb-2 mb-3'));
+                outputDiv.appendChild(createOutputElement('Citação Hardcore:', `"${generatedContent.quote || 'Citação não gerada'}"`, 'text-md text-gray-300 italic'));
+                
+            } catch (error) {
+                outputDiv.innerHTML = `<span class="text-red-400 text-center block">${error.message}</span>`;
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        function createOutputElement(label, content, contentClasses) {
+            const div = document.createElement('div');
+            div.className = 'mb-3';
+
+            const labelP = document.createElement('p');
+            labelP.className = 'text-indigo-400 font-bold mb-1';
+            labelP.textContent = label;
+
+            const contentP = document.createElement('p');
+            contentP.className = contentClasses;
+            contentP.textContent = content;
+
+            div.appendChild(labelP);
+            div.appendChild(contentP);
+            return div;
+        }
+
+        // --- Funções Auxiliares Originais ---
+        function calculateProtein() {
+            const weightInput = document.getElementById('peso');
+            const resultDiv = document.getElementById('result');
+            const peso = parseFloat(weightInput.value);
+            
+            // Oculta a mensagem de erro se estiver visível
+            resultDiv.classList.remove('bg-red-800', 'border-red-600', 'text-white');
+            resultDiv.classList.add('bg-gray-900', 'border-green-600', 'text-green-400', 'hidden');
+
+            if (isNaN(peso) || peso <= 0) {
+                resultDiv.innerHTML = "Peso inválido. Digite um valor real.";
+                resultDiv.classList.remove('hidden');
+                resultDiv.classList.remove('bg-gray-900', 'border-green-600', 'text-green-400');
+                resultDiv.classList.add('bg-red-800', 'border-red-600', 'text-white');
+                return;
+            }
+
+            // Fator de Proteína: 1.8g/kg é um excelente padrão para ganho/manutenção maromba
+            const proteinFactor = 1.8; 
+            const requiredProtein = Math.round(peso * proteinFactor);
+
+            resultDiv.innerHTML = `Sua meta: <span class="text-white text-xl">${requiredProtein}g</span> de Proteína por dia.`;
+            resultDiv.classList.remove('hidden');
+        }
+
+        // Função para garantir que os links não fiquem vazios no ambiente de demonstração
+        document.querySelectorAll('a').forEach(link => {
+            if (link.getAttribute('href') === '#' || link.getAttribute('href').startsWith('LINK_') || link.getAttribute('href').startsWith('SEU_NUMERO_')) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Usando uma div de mensagem em vez de alert()
+                    const container = document.querySelector('.container-card');
+                    let msgDiv = document.getElementById('demo-message');
+                    if (!msgDiv) {
+                        msgDiv = document.createElement('div');
+                        msgDiv.id = 'demo-message';
+                        msgDiv.className = 'fixed top-4 right-4 bg-yellow-600 p-3 rounded-lg text-white font-bold shadow-lg transition duration-500 opacity-0';
+                        container.parentNode.appendChild(msgDiv);
+                    }
+                    msgDiv.textContent = 'Link de demonstração. Substitua pela sua URL real!';
+                    msgDiv.style.opacity = '1';
+                    setTimeout(() => { msgDiv.style.opacity = '0'; }, 3000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
